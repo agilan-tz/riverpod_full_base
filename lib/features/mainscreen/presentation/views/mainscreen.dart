@@ -4,10 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:riverpod_mvvm/features/mainscreen/presentation/viewmodels/MainScreenViewModel.dart';
-
-import '../../../../shared/widgets/CustomBottomNavBar.dart';
-import '../../../home/presentation/views/home.dart';
-import '../../../profile/presentation/views/userList.dart';
+import '../../../../core/shared/widgets/CustomBottomNavBar.dart';
+import '../../../users/presentation/views/userList.dart';
 
 class MainScreen extends ConsumerWidget {
   const MainScreen({super.key});
@@ -20,9 +18,9 @@ class MainScreen extends ConsumerWidget {
     final controller = ref.read(mainScreenProvider.notifier);
 
     final List<Widget> pages = [
-      const Home(),
-      Home(),
-      const Home(),
+      const UserView(),
+      UserView(),
+      const UserView(),
       const UserView(),
     ];
 

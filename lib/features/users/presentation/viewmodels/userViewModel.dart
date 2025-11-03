@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:riverpod_mvvm/features/profile/data/models/userModel.dart';
-import 'package:riverpod_mvvm/features/profile/domain/repositories/userRepositorie.dart';
+
+import '../../data/models/userModel.dart';
+import '../../domain/repositories/userRepositorie.dart';
+
 
 class UserViewModel extends AsyncNotifier<List<userModel>> {
   final userRepositories _repo = userRepositories();
@@ -12,22 +14,31 @@ class UserViewModel extends AsyncNotifier<List<userModel>> {
   }
 
   Future<List<userModel>> fetchUserProfile() async {
-    try {
-      state = const AsyncLoading();
+    state = const AsyncLoading();
+    //same way but using guard
+    state = await AsyncValue.guard(() async {
+      final users = await _repo.getUserProfile();
+      return users.isNotEmpty ? users : <userModel>[];
+    });
 
-      final users = await _repo.getUserProfile(); // returns List<userModel>
 
-      if (users.isNotEmpty) {
-        state = AsyncData(users);
-      } else {
-        // keep an empty list instead of error so UI can show "create" affordance
-        state = const AsyncData(<userModel>[]);
-      }
-      return users;
-    } catch (e, st) {
-      state = AsyncError(e, st);
-      return <userModel>[];
-    }
+    // try {
+    //   state = const AsyncLoading();
+    //
+    //   final users = await _repo.getUserProfile(); // returns List<userModel>
+    //
+    //   if (users.isNotEmpty) {
+    //     state = AsyncData(users);
+    //   } else {
+    //     // keep an empty list instead of error so UI can show "create" affordance
+    //     state = const AsyncData(<userModel>[]);
+    //   }
+    //   return users;
+    // } catch (e, st) {
+    //   state = AsyncError(e, st);
+    //   return <userModel>[];
+    // }
+    return state.asData?.value ?? [];
   }
 
   Future<bool> updateUserProfile(userModel user) async {
@@ -61,6 +72,7 @@ class UserViewModel extends AsyncNotifier<List<userModel>> {
 
   Future<bool> createUserProfile(userModel user) async {
     try {
+
       final success = await _repo.createUserProfile(user);
       if (success) {
         // refresh from server to get any server-assigned ids

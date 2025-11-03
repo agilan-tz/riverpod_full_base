@@ -14,7 +14,7 @@ class ApiConstants {
   static const String COMPLAINT = "${_baseApi}complaint";
   static const String USER_UPDATE = "${_baseApi}user_update/";
   static const String HEALTH_REPORT = "${_baseApi}health_report";
-  static const String PROFILE = "${_baseApi}profile";
+  static const String PROFILE = "${_baseApi}users";
   static const String FAQ = "${_baseApi}faq";
   static const String HEALTH_RESULT = "${_baseApi}health_result";
   static const String APPOINTMENT = "${_baseApi}appointment";
@@ -39,7 +39,7 @@ class ApiConstants {
   static const String update_document = "/update_document";
   static const String earnings = "/earnings";
   static const String send = "/send";
-  static const String profile = "/profile";
+  static const String profile = "/users";
   static const String profile_image = "/profile_image";
   static const String update_status = "/update_status";
   static const String read = "/read";

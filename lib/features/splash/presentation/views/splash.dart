@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../core/shared/widgets/corewidget.dart';
 import '../../../../core/storage/storage_helper.dart';
-import '../../../../shared/widgets/corewidget.dart';
 import '../../../mainscreen/presentation/views/mainscreen.dart';
 
 class Splash extends StatefulWidget {

@@ -1,10 +1,12 @@
-import 'package:riverpod_mvvm/features/profile/data/models/userModel.dart';
 import '../../../../core/network/http_repository.dart';
+import '../../data/models/userModel.dart';
 
 class userRepositories {
+
+  var baseUrl = 'https://crudcrud.com/api/08ecc1f522864b3ea3e88f63d2182b66';
   //get user data
   Future<List<userModel>> getUserProfile() async {
-    const url = 'https://crudcrud.com/api/d1f59ec7d6b54207b5102fe47a8095e8/users';
+    final url = '$baseUrl/users';
 
     final response = await HttpRepository.apiRequest(RequestType.get, url);
 
@@ -13,13 +15,13 @@ class userRepositories {
       final users = list.map((e) => userModel.fromJson(e)).toList();
       return users;
     } else {
-      print("Failed to fetch user profile: ${response.message}");
+      print("Failed to fetch user users: ${response.message}");
       return [];
     }
   }
 
   Future<bool> updateUserProfile(userModel user) async {
-    final url = 'https://crudcrud.com/api/d1f59ec7d6b54207b5102fe47a8095e8/users/${user.sId}';
+    final url = '$baseUrl/users/${user.sId}';
 
     // Remove ID from request body because CrudCrud does not accept `_id`
     final Map<String, dynamic> data = user.toJson()
@@ -35,14 +37,14 @@ class userRepositories {
     if (response.success) {
       return true;
     } else {
-      print("❌ Failed to update user profile: ${response.message}");
+      print("❌ Failed to update user users: ${response.message}");
       return false;
     }
   }
 
 
   Future<bool> deleteUserProfile(String userId) async {
-    final url = 'https://crudcrud.com/api/d1f59ec7d6b54207b5102fe47a8095e8/users/$userId';
+    final url = '$baseUrl/users/$userId';
 
     final response = await HttpRepository.apiRequest(
       RequestType.delete,
@@ -52,13 +54,13 @@ class userRepositories {
     if (response.success) {
       return true;
     } else {
-      print("Failed to delete user profile: ${response.message}");
+      print("Failed to delete user users: ${response.message}");
       return false;
     }
   }
 
 Future<bool> createUserProfile(userModel user) async {
-    const url = 'https://crudcrud.com/api/d1f59ec7d6b54207b5102fe47a8095e8/users';
+    final url = '$baseUrl/users';
 
     final response = await HttpRepository.apiRequest(
       RequestType.post,
@@ -69,7 +71,7 @@ Future<bool> createUserProfile(userModel user) async {
     if (response.success) {
       return true;
     } else {
-      print("Failed to create user profile: ${response.message}");
+      print("Failed to create user users: ${response.message}");
       return false;
     }
   }

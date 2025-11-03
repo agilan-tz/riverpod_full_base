@@ -4,7 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
 import 'package:riverpod_mvvm/features/home/presentation/views/todayappointmentcard.dart';
 import 'package:riverpod_mvvm/features/home/presentation/views/upcomingAppointment.dart';
-import '../../../../shared/widgets/corewidget.dart';
+import '../../../../core/shared/widgets/corewidget.dart';
 import '../../providers/homeprovider.dart';
 
 

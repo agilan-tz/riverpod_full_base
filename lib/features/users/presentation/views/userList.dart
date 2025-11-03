@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_mvvm/core/shared/widgets/corewidget.dart';
 import '../../providers/userProvider.dart';
 import '../../data/models/userModel.dart';
 import '../viewmodels/userViewModel.dart';
@@ -12,7 +13,8 @@ class UserView extends ConsumerWidget {
     final usersAsync = ref.watch(userProvider);
     final viewModel = ref.read(userProvider.notifier);
 
-    return Scaffold(
+    return CoreWidget(
+      loadingStatus: usersAsync.isLoading,
       appBar: AppBar(
         title: const Text('Users'),
         actions: [
@@ -22,8 +24,17 @@ class UserView extends ConsumerWidget {
           ),
         ],
       ),
-      body: usersAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+      floatingActionButton: FloatingActionButton.extended(
+        backgroundColor: Colors.blueAccent,
+        icon: const Icon(Icons.add),
+        label: const Text("Add User"),
+        onPressed: () {
+          _showUserDialog(context, viewModel, null);
+        },
+      ),
+      child: usersAsync.when(
+        skipLoadingOnReload: false,
+        loading: () => const SizedBox(),
         error: (err, _) {
           debugPrint('Error fetching users: $err');
           return Center(
@@ -103,15 +114,6 @@ class UserView extends ConsumerWidget {
           );
         },
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        backgroundColor: Colors.blueAccent,
-        icon: const Icon(Icons.add),
-        label: const Text("Add User"),
-        onPressed: () {
-          _showUserDialog(context, viewModel, null);
-        },
-      ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
     );
   }
 
